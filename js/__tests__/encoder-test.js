@@ -79,6 +79,22 @@ describe('packs', () => {
         expect(packed.equals(expected)).toBeTruthy();
     });
 
+    it('list with holes', () => {
+        const expected = Buffer.from('\x83l\x00\x00\x00\x03a\x01s\x03nila\x03j', 'binary');
+        expect(erlpack.pack([1, , 3]).equals(expected)).toBeTruthy();
+        expect(erlpack.unpack(erlpack.pack(new Array(2)))).toEqual([null, null]);
+    });
+
+    it('list ignores properties that are not elements', () => {
+        const match = 'foo'.match(/fo/);
+        expect(Object.keys(match)).toContain('index');
+        expect(erlpack.unpack(erlpack.pack(match))).toEqual(['fo']);
+
+        const empty = [];
+        empty.foo = 'bar';
+        expect(erlpack.pack(empty).equals(Buffer.from('\x83j', 'binary'))).toBeTruthy();
+    });
+
     it('empty list', () => {
         expect(erlpack.pack([]).equals(Buffer.from('\x83j', 'binary'))).toBeTruthy();
     });

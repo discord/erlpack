@@ -86,9 +86,8 @@ public:
             ret = erlpack_append_binary(&pk, *string, string.length());
         }
         else if (value->IsArray()) {
-            auto array = Nan::To<Object>(value).ToLocalChecked();
-            const auto properties = Nan::GetOwnPropertyNames(array).ToLocalChecked();
-            const uint32_t length = properties->Length();
+            auto array = Local<Array>::Cast(value);
+            const uint32_t length = array->Length();
             if (length == 0) {
                 ret = erlpack_append_nil_ext(&pk);
             }
@@ -104,8 +103,7 @@ public:
                 }
 
                 for(uint32_t i = 0; i < length; ++i) {
-                    const auto k = Nan::Get(properties, i).ToLocalChecked();
-                    const auto v = Nan::Get(array, k).ToLocalChecked();
+                    const auto v = Nan::Get(array, i).ToLocalChecked();
                     ret = pack(v, nestLimit - 1);
                     if (ret != 0) {
                        return ret;
