@@ -12,6 +12,9 @@ class Encoder {
     static const size_t INITIAL_BUFFER_SIZE = 1024 * 1024;
 
 public:
+    // Returned when a JavaScript exception was already thrown.
+    static const int EXCEPTION_THROWN = 2;
+
     Encoder() {
         ret = 0;
         pk.buf = (char*)malloc(INITIAL_BUFFER_SIZE);
@@ -144,6 +147,11 @@ public:
                     return ret;
                 }
             }
+        }
+        else {
+            // Nothing can be appended for this value, so continuing would result in a corrupt term.
+            Nan::ThrowTypeError("Unsupported type, only null, undefined, booleans, numbers, strings, arrays and objects can be packed.");
+            return EXCEPTION_THROWN;
         }
 
         return ret;
