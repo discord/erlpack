@@ -5,7 +5,10 @@
 NAN_METHOD(Pack) {
     Encoder encoder;
     const int ret = encoder.pack(info[0]);
-    if (ret == -1) {
+    if (ret == Encoder::EXCEPTION_THROWN) {
+        return;
+    }
+    else if (ret == -1) {
         Nan::ThrowError("Out of memory");
         info.GetReturnValue().Set(Nan::Null());
         return;

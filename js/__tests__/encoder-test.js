@@ -79,6 +79,14 @@ describe('packs', () => {
         expect(packed.equals(expected)).toBeTruthy();
     });
 
+    it('throws for unsupported types', () => {
+        for (const value of [Symbol('foo'), BigInt(1)]) {
+            expect(() => erlpack.pack(value)).toThrow('Unsupported type');
+            expect(() => erlpack.pack([value])).toThrow('Unsupported type');
+            expect(() => erlpack.pack({a: 1, b: {c: value}})).toThrow('Unsupported type');
+        }
+    });
+
     it('empty list', () => {
         expect(erlpack.pack([]).equals(Buffer.from('\x83j', 'binary'))).toBeTruthy();
     });
