@@ -117,7 +117,7 @@ cdef class ErlangTermDecoder(object):
 
     cdef object decode_c(self, bytes, offset):
         """FLOAT_EXT"""
-        return float(bytes[offset:offset + 31].split('\x00', 1)[0]), offset + 31
+        return float(bytes[offset:offset + 31].split(b'\x00', 1)[0]), offset + 31
 
     cdef object decode_F(self, bytes, offset):
         """NEW_FLOAT_EXT"""
@@ -281,7 +281,7 @@ cdef class ErlangTermDecoder(object):
         node, offset = self.decode_part(bytes, offset)
         if not isinstance(node, Atom):
             raise ErlangTermDecodeError('Expected atom while parsing NEW_REFERENCE_EXT, found %r instead' % node)
-        creation = ord(bytes[offset])
+        creation = ord(bytes[offset:offset+1])
         offset += 1
         reference_id = struct.unpack('>%dL' % id_len, bytes[offset:offset + (4 * id_len)])
         offset += (4 * id_len)
@@ -316,7 +316,7 @@ cdef class ErlangTermDecoder(object):
         arity, offset = self.decode_part(bytes, offset)
         if not isinstance(arity, int):
             raise ErlangTermDecodeError('Expected integer while parsing EXPORT_EXT, found %r instead' % arity)
-        return Export(module, function, arity), offset + 1
+        return Export(module, function, arity), offset
 
     cdef object decode_P(self, bytes, offset):
         """Compressed term"""

@@ -2233,13 +2233,6 @@ static PyObject* __Pyx_PyInt_LshiftObjC(PyObject *op1, PyObject *op2, long intva
     (inplace ? PyNumber_InPlaceLshift(op1, op2) : PyNumber_Lshift(op1, op2))
 #endif
 
-/* ObjectGetItem.proto */
-#if CYTHON_USE_TYPE_SLOTS
-static CYTHON_INLINE PyObject *__Pyx_PyObject_GetItem(PyObject *obj, PyObject *key);
-#else
-#define __Pyx_PyObject_GetItem(obj, key)  PyObject_GetItem(obj, key)
-#endif
-
 /* PyIntBinop.proto */
 #if !CYTHON_COMPILING_IN_PYPY
 static PyObject* __Pyx_PyInt_MultiplyCObj(PyObject *op1, PyObject *op2, long intval, int inplace, int zerodivision_check);
@@ -2852,7 +2845,6 @@ static const char __pyx_k_stringsource[] = "<stringsource>";
 static const char __pyx_k_use_setstate[] = "use_setstate";
 static const char __pyx_k_OverflowError[] = "OverflowError";
 static const char __pyx_k_Overflown_s_s[] = "Overflown! %s %s";
-static const char __pyx_k_class_getitem[] = "__class_getitem__";
 static const char __pyx_k_init_subclass[] = "__init_subclass__";
 static const char __pyx_k_reduce_cython[] = "__reduce_cython__";
 static const char __pyx_k_FORMAT_VERSION[] = "FORMAT_VERSION";
@@ -3009,7 +3001,7 @@ typedef struct {
   PyObject *__pyx_type_7erlpack_9_unpacker_ErlangTermDecoder;
   #endif
   PyTypeObject *__pyx_ptype_7erlpack_9_unpacker_ErlangTermDecoder;
-  PyObject *__pyx_kp_s_;
+  PyObject *__pyx_kp_b_;
   PyObject *__pyx_n_s_Atom;
   PyObject *__pyx_kp_s_Bad_version_number_Expected_d_fo;
   PyObject *__pyx_n_s_ErlangTermDecodeError;
@@ -3051,7 +3043,6 @@ typedef struct {
   PyObject *__pyx_n_b_b;
   PyObject *__pyx_n_s_bytes;
   PyObject *__pyx_n_b_c;
-  PyObject *__pyx_n_s_class_getitem;
   PyObject *__pyx_n_s_cline_in_traceback;
   PyObject *__pyx_n_s_constants;
   PyObject *__pyx_n_b_d;
@@ -3207,7 +3198,7 @@ static int __pyx_m_clear(PyObject *m) {
   Py_CLEAR(clear_module_state->__pyx_ptype_7cpython_7complex_complex);
   Py_CLEAR(clear_module_state->__pyx_ptype_7erlpack_9_unpacker_ErlangTermDecoder);
   Py_CLEAR(clear_module_state->__pyx_type_7erlpack_9_unpacker_ErlangTermDecoder);
-  Py_CLEAR(clear_module_state->__pyx_kp_s_);
+  Py_CLEAR(clear_module_state->__pyx_kp_b_);
   Py_CLEAR(clear_module_state->__pyx_n_s_Atom);
   Py_CLEAR(clear_module_state->__pyx_kp_s_Bad_version_number_Expected_d_fo);
   Py_CLEAR(clear_module_state->__pyx_n_s_ErlangTermDecodeError);
@@ -3249,7 +3240,6 @@ static int __pyx_m_clear(PyObject *m) {
   Py_CLEAR(clear_module_state->__pyx_n_b_b);
   Py_CLEAR(clear_module_state->__pyx_n_s_bytes);
   Py_CLEAR(clear_module_state->__pyx_n_b_c);
-  Py_CLEAR(clear_module_state->__pyx_n_s_class_getitem);
   Py_CLEAR(clear_module_state->__pyx_n_s_cline_in_traceback);
   Py_CLEAR(clear_module_state->__pyx_n_s_constants);
   Py_CLEAR(clear_module_state->__pyx_n_b_d);
@@ -3383,7 +3373,7 @@ static int __pyx_m_traverse(PyObject *m, visitproc visit, void *arg) {
   Py_VISIT(traverse_module_state->__pyx_ptype_7cpython_7complex_complex);
   Py_VISIT(traverse_module_state->__pyx_ptype_7erlpack_9_unpacker_ErlangTermDecoder);
   Py_VISIT(traverse_module_state->__pyx_type_7erlpack_9_unpacker_ErlangTermDecoder);
-  Py_VISIT(traverse_module_state->__pyx_kp_s_);
+  Py_VISIT(traverse_module_state->__pyx_kp_b_);
   Py_VISIT(traverse_module_state->__pyx_n_s_Atom);
   Py_VISIT(traverse_module_state->__pyx_kp_s_Bad_version_number_Expected_d_fo);
   Py_VISIT(traverse_module_state->__pyx_n_s_ErlangTermDecodeError);
@@ -3425,7 +3415,6 @@ static int __pyx_m_traverse(PyObject *m, visitproc visit, void *arg) {
   Py_VISIT(traverse_module_state->__pyx_n_b_b);
   Py_VISIT(traverse_module_state->__pyx_n_s_bytes);
   Py_VISIT(traverse_module_state->__pyx_n_b_c);
-  Py_VISIT(traverse_module_state->__pyx_n_s_class_getitem);
   Py_VISIT(traverse_module_state->__pyx_n_s_cline_in_traceback);
   Py_VISIT(traverse_module_state->__pyx_n_s_constants);
   Py_VISIT(traverse_module_state->__pyx_n_b_d);
@@ -3657,7 +3646,7 @@ static int __pyx_m_traverse(PyObject *m, visitproc visit, void *arg) {
 #define __pyx_type_7erlpack_9_unpacker_ErlangTermDecoder __pyx_mstate_global->__pyx_type_7erlpack_9_unpacker_ErlangTermDecoder
 #endif
 #define __pyx_ptype_7erlpack_9_unpacker_ErlangTermDecoder __pyx_mstate_global->__pyx_ptype_7erlpack_9_unpacker_ErlangTermDecoder
-#define __pyx_kp_s_ __pyx_mstate_global->__pyx_kp_s_
+#define __pyx_kp_b_ __pyx_mstate_global->__pyx_kp_b_
 #define __pyx_n_s_Atom __pyx_mstate_global->__pyx_n_s_Atom
 #define __pyx_kp_s_Bad_version_number_Expected_d_fo __pyx_mstate_global->__pyx_kp_s_Bad_version_number_Expected_d_fo
 #define __pyx_n_s_ErlangTermDecodeError __pyx_mstate_global->__pyx_n_s_ErlangTermDecodeError
@@ -3699,7 +3688,6 @@ static int __pyx_m_traverse(PyObject *m, visitproc visit, void *arg) {
 #define __pyx_n_b_b __pyx_mstate_global->__pyx_n_b_b
 #define __pyx_n_s_bytes __pyx_mstate_global->__pyx_n_s_bytes
 #define __pyx_n_b_c __pyx_mstate_global->__pyx_n_b_c
-#define __pyx_n_s_class_getitem __pyx_mstate_global->__pyx_n_s_class_getitem
 #define __pyx_n_s_cline_in_traceback __pyx_mstate_global->__pyx_n_s_cline_in_traceback
 #define __pyx_n_s_constants __pyx_mstate_global->__pyx_n_s_constants
 #define __pyx_n_b_d __pyx_mstate_global->__pyx_n_b_d
@@ -5624,7 +5612,7 @@ static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_b(CYTHON
  * 
  *     cdef object decode_c(self, bytes, offset):             # <<<<<<<<<<<<<<
  *         """FLOAT_EXT"""
- *         return float(bytes[offset:offset + 31].split('\x00', 1)[0]), offset + 31
+ *         return float(bytes[offset:offset + 31].split(b'\x00', 1)[0]), offset + 31
  */
 
 static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_c(CYTHON_UNUSED struct __pyx_obj_7erlpack_9_unpacker_ErlangTermDecoder *__pyx_v_self, PyObject *__pyx_v_bytes, PyObject *__pyx_v_offset) {
@@ -5641,7 +5629,7 @@ static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_c(CYTHON
   /* "erlpack/_unpacker.pyx":120
  *     cdef object decode_c(self, bytes, offset):
  *         """FLOAT_EXT"""
- *         return float(bytes[offset:offset + 31].split('\x00', 1)[0]), offset + 31             # <<<<<<<<<<<<<<
+ *         return float(bytes[offset:offset + 31].split(b'\x00', 1)[0]), offset + 31             # <<<<<<<<<<<<<<
  * 
  *     cdef object decode_F(self, bytes, offset):
  */
@@ -5682,7 +5670,7 @@ static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_c(CYTHON
  * 
  *     cdef object decode_c(self, bytes, offset):             # <<<<<<<<<<<<<<
  *         """FLOAT_EXT"""
- *         return float(bytes[offset:offset + 31].split('\x00', 1)[0]), offset + 31
+ *         return float(bytes[offset:offset + 31].split(b'\x00', 1)[0]), offset + 31
  */
 
   /* function exit code */
@@ -5699,7 +5687,7 @@ static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_c(CYTHON
 }
 
 /* "erlpack/_unpacker.pyx":122
- *         return float(bytes[offset:offset + 31].split('\x00', 1)[0]), offset + 31
+ *         return float(bytes[offset:offset + 31].split(b'\x00', 1)[0]), offset + 31
  * 
  *     cdef object decode_F(self, bytes, offset):             # <<<<<<<<<<<<<<
  *         """NEW_FLOAT_EXT"""
@@ -5778,7 +5766,7 @@ static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_F(CYTHON
   goto __pyx_L0;
 
   /* "erlpack/_unpacker.pyx":122
- *         return float(bytes[offset:offset + 31].split('\x00', 1)[0]), offset + 31
+ *         return float(bytes[offset:offset + 31].split(b'\x00', 1)[0]), offset + 31
  * 
  *     cdef object decode_F(self, bytes, offset):             # <<<<<<<<<<<<<<
  *         """NEW_FLOAT_EXT"""
@@ -9658,7 +9646,7 @@ static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_r(struct
  *         node, offset = self.decode_part(bytes, offset)
  *         if not isinstance(node, Atom):             # <<<<<<<<<<<<<<
  *             raise ErlangTermDecodeError('Expected atom while parsing NEW_REFERENCE_EXT, found %r instead' % node)
- *         creation = ord(bytes[offset])
+ *         creation = ord(bytes[offset:offset+1])
  */
   __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_n_s_Atom); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 282, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
@@ -9671,7 +9659,7 @@ static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_r(struct
  *         node, offset = self.decode_part(bytes, offset)
  *         if not isinstance(node, Atom):
  *             raise ErlangTermDecodeError('Expected atom while parsing NEW_REFERENCE_EXT, found %r instead' % node)             # <<<<<<<<<<<<<<
- *         creation = ord(bytes[offset])
+ *         creation = ord(bytes[offset:offset+1])
  *         offset += 1
  */
     __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_n_s_ErlangTermDecodeError); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 283, __pyx_L1_error)
@@ -9710,49 +9698,52 @@ static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_r(struct
  *         node, offset = self.decode_part(bytes, offset)
  *         if not isinstance(node, Atom):             # <<<<<<<<<<<<<<
  *             raise ErlangTermDecodeError('Expected atom while parsing NEW_REFERENCE_EXT, found %r instead' % node)
- *         creation = ord(bytes[offset])
+ *         creation = ord(bytes[offset:offset+1])
  */
   }
 
   /* "erlpack/_unpacker.pyx":284
  *         if not isinstance(node, Atom):
  *             raise ErlangTermDecodeError('Expected atom while parsing NEW_REFERENCE_EXT, found %r instead' % node)
- *         creation = ord(bytes[offset])             # <<<<<<<<<<<<<<
+ *         creation = ord(bytes[offset:offset+1])             # <<<<<<<<<<<<<<
  *         offset += 1
  *         reference_id = struct.unpack('>%dL' % id_len, bytes[offset:offset + (4 * id_len)])
  */
-  __pyx_t_1 = __Pyx_PyObject_GetItem(__pyx_v_bytes, __pyx_v_offset); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 284, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyInt_AddObjC(__pyx_v_offset, __pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 284, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_10 = __Pyx_PyObject_Ord(__pyx_t_1); if (unlikely(__pyx_t_10 == ((long)(long)(Py_UCS4)-1))) __PYX_ERR(0, 284, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyObject_GetSlice(__pyx_v_bytes, 0, 0, &__pyx_v_offset, &__pyx_t_1, NULL, 0, 0, 1); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 284, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_4);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+  __pyx_t_10 = __Pyx_PyObject_Ord(__pyx_t_4); if (unlikely(__pyx_t_10 == ((long)(long)(Py_UCS4)-1))) __PYX_ERR(0, 284, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
   __pyx_v_creation = __pyx_t_10;
 
   /* "erlpack/_unpacker.pyx":285
  *             raise ErlangTermDecodeError('Expected atom while parsing NEW_REFERENCE_EXT, found %r instead' % node)
- *         creation = ord(bytes[offset])
+ *         creation = ord(bytes[offset:offset+1])
  *         offset += 1             # <<<<<<<<<<<<<<
  *         reference_id = struct.unpack('>%dL' % id_len, bytes[offset:offset + (4 * id_len)])
  *         offset += (4 * id_len)
  */
-  __pyx_t_1 = __Pyx_PyInt_AddObjC(__pyx_v_offset, __pyx_int_1, 1, 1, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 285, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __Pyx_DECREF_SET(__pyx_v_offset, __pyx_t_1);
-  __pyx_t_1 = 0;
+  __pyx_t_4 = __Pyx_PyInt_AddObjC(__pyx_v_offset, __pyx_int_1, 1, 1, 0); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 285, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_4);
+  __Pyx_DECREF_SET(__pyx_v_offset, __pyx_t_4);
+  __pyx_t_4 = 0;
 
   /* "erlpack/_unpacker.pyx":286
- *         creation = ord(bytes[offset])
+ *         creation = ord(bytes[offset:offset+1])
  *         offset += 1
  *         reference_id = struct.unpack('>%dL' % id_len, bytes[offset:offset + (4 * id_len)])             # <<<<<<<<<<<<<<
  *         offset += (4 * id_len)
  *         return Reference(node, reference_id, creation), offset
  */
-  __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_n_s_struct); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 286, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
-  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_n_s_unpack); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 286, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_n_s_struct); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 286, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_1);
+  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_n_s_unpack); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 286, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-  __pyx_t_4 = __Pyx_PyString_FormatSafe(__pyx_kp_s_dL, __pyx_v_id_len); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 286, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
+  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+  __pyx_t_1 = __Pyx_PyString_FormatSafe(__pyx_kp_s_dL, __pyx_v_id_len); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 286, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_1);
   __pyx_t_2 = __Pyx_PyInt_MultiplyCObj(__pyx_int_4, __pyx_v_id_len, 4, 0, 0); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 286, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __pyx_t_11 = PyNumber_Add(__pyx_v_offset, __pyx_t_2); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 286, __pyx_L1_error)
@@ -9776,17 +9767,17 @@ static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_r(struct
   }
   #endif
   {
-    PyObject *__pyx_callargs[3] = {__pyx_t_11, __pyx_t_4, __pyx_t_2};
-    __pyx_t_1 = __Pyx_PyObject_FastCall(__pyx_t_3, __pyx_callargs+1-__pyx_t_5, 2+__pyx_t_5);
+    PyObject *__pyx_callargs[3] = {__pyx_t_11, __pyx_t_1, __pyx_t_2};
+    __pyx_t_4 = __Pyx_PyObject_FastCall(__pyx_t_3, __pyx_callargs+1-__pyx_t_5, 2+__pyx_t_5);
     __Pyx_XDECREF(__pyx_t_11); __pyx_t_11 = 0;
-    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 286, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
+    if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 286, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_4);
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   }
-  __pyx_v_reference_id = __pyx_t_1;
-  __pyx_t_1 = 0;
+  __pyx_v_reference_id = __pyx_t_4;
+  __pyx_t_4 = 0;
 
   /* "erlpack/_unpacker.pyx":287
  *         offset += 1
@@ -9795,11 +9786,11 @@ static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_r(struct
  *         return Reference(node, reference_id, creation), offset
  * 
  */
-  __pyx_t_1 = __Pyx_PyInt_MultiplyCObj(__pyx_int_4, __pyx_v_id_len, 4, 0, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 287, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_3 = PyNumber_InPlaceAdd(__pyx_v_offset, __pyx_t_1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 287, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyInt_MultiplyCObj(__pyx_int_4, __pyx_v_id_len, 4, 0, 0); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 287, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_4);
+  __pyx_t_3 = PyNumber_InPlaceAdd(__pyx_v_offset, __pyx_t_4); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 287, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
   __Pyx_DECREF_SET(__pyx_v_offset, __pyx_t_3);
   __pyx_t_3 = 0;
 
@@ -9811,43 +9802,43 @@ static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_r(struct
  *     cdef object decode_f(self, bytes, offset):
  */
   __Pyx_XDECREF(__pyx_r);
-  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_n_s_Reference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 288, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
+  __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_n_s_Reference); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 288, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_4);
   __pyx_t_2 = __Pyx_PyInt_From_long(__pyx_v_creation); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 288, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  __pyx_t_4 = NULL;
+  __pyx_t_1 = NULL;
   __pyx_t_5 = 0;
   #if CYTHON_UNPACK_METHODS
-  if (unlikely(PyMethod_Check(__pyx_t_1))) {
-    __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_1);
-    if (likely(__pyx_t_4)) {
-      PyObject* function = PyMethod_GET_FUNCTION(__pyx_t_1);
-      __Pyx_INCREF(__pyx_t_4);
+  if (unlikely(PyMethod_Check(__pyx_t_4))) {
+    __pyx_t_1 = PyMethod_GET_SELF(__pyx_t_4);
+    if (likely(__pyx_t_1)) {
+      PyObject* function = PyMethod_GET_FUNCTION(__pyx_t_4);
+      __Pyx_INCREF(__pyx_t_1);
       __Pyx_INCREF(function);
-      __Pyx_DECREF_SET(__pyx_t_1, function);
+      __Pyx_DECREF_SET(__pyx_t_4, function);
       __pyx_t_5 = 1;
     }
   }
   #endif
   {
-    PyObject *__pyx_callargs[4] = {__pyx_t_4, __pyx_v_node, __pyx_v_reference_id, __pyx_t_2};
-    __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_1, __pyx_callargs+1-__pyx_t_5, 3+__pyx_t_5);
-    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+    PyObject *__pyx_callargs[4] = {__pyx_t_1, __pyx_v_node, __pyx_v_reference_id, __pyx_t_2};
+    __pyx_t_3 = __Pyx_PyObject_FastCall(__pyx_t_4, __pyx_callargs+1-__pyx_t_5, 3+__pyx_t_5);
+    __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
     if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 288, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
   }
-  __pyx_t_1 = PyTuple_New(2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 288, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
+  __pyx_t_4 = PyTuple_New(2); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 288, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_4);
   __Pyx_GIVEREF(__pyx_t_3);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_1, 0, __pyx_t_3)) __PYX_ERR(0, 288, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_4, 0, __pyx_t_3)) __PYX_ERR(0, 288, __pyx_L1_error);
   __Pyx_INCREF(__pyx_v_offset);
   __Pyx_GIVEREF(__pyx_v_offset);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_1, 1, __pyx_v_offset)) __PYX_ERR(0, 288, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_4, 1, __pyx_v_offset)) __PYX_ERR(0, 288, __pyx_L1_error);
   __pyx_t_3 = 0;
-  __pyx_r = __pyx_t_1;
-  __pyx_t_1 = 0;
+  __pyx_r = __pyx_t_4;
+  __pyx_t_4 = 0;
   goto __pyx_L0;
 
   /* "erlpack/_unpacker.pyx":277
@@ -10882,7 +10873,7 @@ static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_q(struct
  *         arity, offset = self.decode_part(bytes, offset)
  *         if not isinstance(arity, int):             # <<<<<<<<<<<<<<
  *             raise ErlangTermDecodeError('Expected integer while parsing EXPORT_EXT, found %r instead' % arity)
- *         return Export(module, function, arity), offset + 1
+ *         return Export(module, function, arity), offset
  */
   __pyx_t_7 = PyInt_Check(__pyx_v_arity); 
   __pyx_t_8 = (!__pyx_t_7);
@@ -10892,7 +10883,7 @@ static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_q(struct
  *         arity, offset = self.decode_part(bytes, offset)
  *         if not isinstance(arity, int):
  *             raise ErlangTermDecodeError('Expected integer while parsing EXPORT_EXT, found %r instead' % arity)             # <<<<<<<<<<<<<<
- *         return Export(module, function, arity), offset + 1
+ *         return Export(module, function, arity), offset
  * 
  */
     __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_n_s_ErlangTermDecodeError); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 318, __pyx_L1_error)
@@ -10931,14 +10922,14 @@ static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_q(struct
  *         arity, offset = self.decode_part(bytes, offset)
  *         if not isinstance(arity, int):             # <<<<<<<<<<<<<<
  *             raise ErlangTermDecodeError('Expected integer while parsing EXPORT_EXT, found %r instead' % arity)
- *         return Export(module, function, arity), offset + 1
+ *         return Export(module, function, arity), offset
  */
   }
 
   /* "erlpack/_unpacker.pyx":319
  *         if not isinstance(arity, int):
  *             raise ErlangTermDecodeError('Expected integer while parsing EXPORT_EXT, found %r instead' % arity)
- *         return Export(module, function, arity), offset + 1             # <<<<<<<<<<<<<<
+ *         return Export(module, function, arity), offset             # <<<<<<<<<<<<<<
  * 
  *     cdef object decode_P(self, bytes, offset):
  */
@@ -10967,18 +10958,16 @@ static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_q(struct
     __Pyx_GOTREF(__pyx_t_1);
     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
   }
-  __pyx_t_4 = __Pyx_PyInt_AddObjC(__pyx_v_offset, __pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 319, __pyx_L1_error)
+  __pyx_t_4 = PyTuple_New(2); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 319, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
-  __pyx_t_3 = PyTuple_New(2); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 319, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_3);
   __Pyx_GIVEREF(__pyx_t_1);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_3, 0, __pyx_t_1)) __PYX_ERR(0, 319, __pyx_L1_error);
-  __Pyx_GIVEREF(__pyx_t_4);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_3, 1, __pyx_t_4)) __PYX_ERR(0, 319, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_4, 0, __pyx_t_1)) __PYX_ERR(0, 319, __pyx_L1_error);
+  __Pyx_INCREF(__pyx_v_offset);
+  __Pyx_GIVEREF(__pyx_v_offset);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_4, 1, __pyx_v_offset)) __PYX_ERR(0, 319, __pyx_L1_error);
   __pyx_t_1 = 0;
+  __pyx_r = __pyx_t_4;
   __pyx_t_4 = 0;
-  __pyx_r = __pyx_t_3;
-  __pyx_t_3 = 0;
   goto __pyx_L0;
 
   /* "erlpack/_unpacker.pyx":308
@@ -11008,7 +10997,7 @@ static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_q(struct
 }
 
 /* "erlpack/_unpacker.pyx":321
- *         return Export(module, function, arity), offset + 1
+ *         return Export(module, function, arity), offset
  * 
  *     cdef object decode_P(self, bytes, offset):             # <<<<<<<<<<<<<<
  *         """Compressed term"""
@@ -11187,7 +11176,7 @@ static PyObject *__pyx_f_7erlpack_9_unpacker_17ErlangTermDecoder_decode_P(struct
   goto __pyx_L0;
 
   /* "erlpack/_unpacker.pyx":321
- *         return Export(module, function, arity), offset + 1
+ *         return Export(module, function, arity), offset
  * 
  *     cdef object decode_P(self, bytes, offset):             # <<<<<<<<<<<<<<
  *         """Compressed term"""
@@ -12637,7 +12626,7 @@ bad:
 
 static int __Pyx_CreateStringTabAndInitStrings(void) {
   __Pyx_StringTabEntry __pyx_string_tab[] = {
-    {&__pyx_kp_s_, __pyx_k_, sizeof(__pyx_k_), 0, 0, 1, 0},
+    {&__pyx_kp_b_, __pyx_k_, sizeof(__pyx_k_), 0, 0, 0, 0},
     {&__pyx_n_s_Atom, __pyx_k_Atom, sizeof(__pyx_k_Atom), 0, 0, 1, 1},
     {&__pyx_kp_s_Bad_version_number_Expected_d_fo, __pyx_k_Bad_version_number_Expected_d_fo, sizeof(__pyx_k_Bad_version_number_Expected_d_fo), 0, 0, 1, 0},
     {&__pyx_n_s_ErlangTermDecodeError, __pyx_k_ErlangTermDecodeError, sizeof(__pyx_k_ErlangTermDecodeError), 0, 0, 1, 1},
@@ -12679,7 +12668,6 @@ static int __Pyx_CreateStringTabAndInitStrings(void) {
     {&__pyx_n_b_b, __pyx_k_b, sizeof(__pyx_k_b), 0, 0, 0, 1},
     {&__pyx_n_s_bytes, __pyx_k_bytes, sizeof(__pyx_k_bytes), 0, 0, 1, 1},
     {&__pyx_n_b_c, __pyx_k_c, sizeof(__pyx_k_c), 0, 0, 0, 1},
-    {&__pyx_n_s_class_getitem, __pyx_k_class_getitem, sizeof(__pyx_k_class_getitem), 0, 0, 1, 1},
     {&__pyx_n_s_cline_in_traceback, __pyx_k_cline_in_traceback, sizeof(__pyx_k_cline_in_traceback), 0, 0, 1, 1},
     {&__pyx_n_s_constants, __pyx_k_constants, sizeof(__pyx_k_constants), 0, 0, 1, 1},
     {&__pyx_n_b_d, __pyx_k_d, sizeof(__pyx_k_d), 0, 0, 0, 1},
@@ -12793,11 +12781,11 @@ static CYTHON_SMALL_CODE int __Pyx_InitCachedConstants(void) {
   /* "erlpack/_unpacker.pyx":120
  *     cdef object decode_c(self, bytes, offset):
  *         """FLOAT_EXT"""
- *         return float(bytes[offset:offset + 31].split('\x00', 1)[0]), offset + 31             # <<<<<<<<<<<<<<
+ *         return float(bytes[offset:offset + 31].split(b'\x00', 1)[0]), offset + 31             # <<<<<<<<<<<<<<
  * 
  *     cdef object decode_F(self, bytes, offset):
  */
-  __pyx_tuple__2 = PyTuple_Pack(2, __pyx_kp_s_, __pyx_int_1); if (unlikely(!__pyx_tuple__2)) __PYX_ERR(0, 120, __pyx_L1_error)
+  __pyx_tuple__2 = PyTuple_Pack(2, __pyx_kp_b_, __pyx_int_1); if (unlikely(!__pyx_tuple__2)) __PYX_ERR(0, 120, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_tuple__2);
   __Pyx_GIVEREF(__pyx_tuple__2);
 
@@ -15341,56 +15329,6 @@ static PyObject* __Pyx_PyInt_LshiftObjC(PyObject *op1, PyObject *op2, long intva
     }
     #endif
     return (inplace ? PyNumber_InPlaceLshift : PyNumber_Lshift)(op1, op2);
-}
-#endif
-
-/* ObjectGetItem */
-#if CYTHON_USE_TYPE_SLOTS
-static PyObject *__Pyx_PyObject_GetIndex(PyObject *obj, PyObject *index) {
-    PyObject *runerr = NULL;
-    Py_ssize_t key_value;
-    key_value = __Pyx_PyIndex_AsSsize_t(index);
-    if (likely(key_value != -1 || !(runerr = PyErr_Occurred()))) {
-        return __Pyx_GetItemInt_Fast(obj, key_value, 0, 1, 1);
-    }
-    if (PyErr_GivenExceptionMatches(runerr, PyExc_OverflowError)) {
-        __Pyx_TypeName index_type_name = __Pyx_PyType_GetName(Py_TYPE(index));
-        PyErr_Clear();
-        PyErr_Format(PyExc_IndexError,
-            "cannot fit '" __Pyx_FMT_TYPENAME "' into an index-sized integer", index_type_name);
-        __Pyx_DECREF_TypeName(index_type_name);
-    }
-    return NULL;
-}
-static PyObject *__Pyx_PyObject_GetItem_Slow(PyObject *obj, PyObject *key) {
-    __Pyx_TypeName obj_type_name;
-    if (likely(PyType_Check(obj))) {
-        PyObject *meth = __Pyx_PyObject_GetAttrStrNoError(obj, __pyx_n_s_class_getitem);
-        if (!meth) {
-            PyErr_Clear();
-        } else {
-            PyObject *result = __Pyx_PyObject_CallOneArg(meth, key);
-            Py_DECREF(meth);
-            return result;
-        }
-    }
-    obj_type_name = __Pyx_PyType_GetName(Py_TYPE(obj));
-    PyErr_Format(PyExc_TypeError,
-        "'" __Pyx_FMT_TYPENAME "' object is not subscriptable", obj_type_name);
-    __Pyx_DECREF_TypeName(obj_type_name);
-    return NULL;
-}
-static PyObject *__Pyx_PyObject_GetItem(PyObject *obj, PyObject *key) {
-    PyTypeObject *tp = Py_TYPE(obj);
-    PyMappingMethods *mm = tp->tp_as_mapping;
-    PySequenceMethods *sm = tp->tp_as_sequence;
-    if (likely(mm && mm->mp_subscript)) {
-        return mm->mp_subscript(obj, key);
-    }
-    if (likely(sm && sm->sq_item)) {
-        return __Pyx_PyObject_GetIndex(obj, key);
-    }
-    return __Pyx_PyObject_GetItem_Slow(obj, key);
 }
 #endif
 
